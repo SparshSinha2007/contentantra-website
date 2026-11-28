@@ -2,4 +2,28 @@ const menu=document.querySelector('.menu-toggle');const nav=document.querySelect
 document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.project').forEach(card=>card.hidden=!(f==='all'||card.dataset.category===f))}));
 const modal=document.getElementById('videoModal'),frame=document.getElementById('videoFrame');document.querySelectorAll('.video-thumb').forEach(btn=>btn.addEventListener('click',()=>{frame.src=`https://drive.google.com/file/d/${btn.dataset.video}/preview`;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}));function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');frame.src='';document.body.style.overflow=''}document.querySelector('.modal-close').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent(`Contentantra project enquiry — ${d.get('brand')||d.get('name')}`);const body=encodeURIComponent(`Name: ${d.get('name')}\nBrand: ${d.get('brand')}\nEmail: ${d.get('email')}\nService: ${d.get('service')}\nProject details: ${d.get('details')}`);window.location.href=`mailto:contentantra@gmail.com?subject=${subject}&body=${body}`});
+const leadForm=document.getElementById('leadForm');
+const formStatus=document.getElementById('formStatus');
+leadForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const submit=leadForm.querySelector('button[type="submit"]');
+  const original=submit.innerHTML;
+  submit.disabled=true;
+  submit.textContent='Sending…';
+  formStatus.textContent='';
+  formStatus.className='form-status';
+  try{
+    const response=await fetch(leadForm.action,{method:'POST',body:new FormData(leadForm),headers:{'Accept':'application/json'}});
+    const result=await response.json();
+    if(!response.ok || result.success===false) throw new Error(result.message||'Unable to send your enquiry.');
+    leadForm.reset();
+    formStatus.textContent='Thanks! Your enquiry has been sent. We’ll get back to you soon.';
+    formStatus.classList.add('success');
+  }catch(error){
+    formStatus.textContent='We couldn’t send your enquiry right now. Please email contentantra@gmail.com directly.';
+    formStatus.classList.add('error');
+  }finally{
+    submit.disabled=false;
+    submit.innerHTML=original;
+  }
+});

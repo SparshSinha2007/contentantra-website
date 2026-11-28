@@ -17,7 +17,7 @@
     <a class="brand" href="#home" aria-label="Contentantra home"><img class="brand-logo" src="contentantra-mark.png" alt=""><span>Contentantra</span></a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav-links">
-      <a href="#services">Services</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="#about">About</a>
+      <a href="#services">Services</a><a href="#work">Our Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#book">Book a call</a>
       <a class="nav-cta" href="#contact">Let's Talk <span>↗</span></a>
     </nav>
   </header>
@@ -109,23 +109,45 @@
       <div class="process-grid"><div><span>01</span><h3>Discover</h3><p>We understand your brand, goals and audience.</p></div><div><span>02</span><h3>Concept</h3><p>We shape the hook, script and visual direction.</p></div><div><span>03</span><h3>Create</h3><p>We produce, edit and refine the creative.</p></div><div><span>04</span><h3>Deliver</h3><p>Final assets are prepared for your channels.</p></div></div>
     </div></section>
 
+    <section class="booking-section" id="book">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">LET'S TALK</div><h2>Book a free<br><em>discovery call.</em></h2></div>
+          <p>Choose a convenient time for a quick conversation about your brand, goals and creative requirements.</p>
+        </div>
+        <div class="booking-panel">
+          <div class="booking-details">
+            <span class="booking-duration">15-MINUTE DISCOVERY CALL</span>
+            <h3>Contentantra – Free Discovery Call</h3>
+            <p>Pick an available slot. Your booking confirmation and Google Meet details will be handled by Calendly.</p>
+          </div>
+          <div class="calendly-inline-widget" data-url="https://calendly.com/contentantra/30min?hide_gdpr_banner=1" aria-label="Book a Contentantra discovery call"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="contact-section" id="contact"><div class="wrap contact-wrap">
       <div><div class="eyebrow">HAVE A PROJECT IN MIND?</div><h2>Let's make<br><em>something matter.</em></h2><p>Tell us what you're building. We'll get back to you to discuss the right creative direction.</p><div class="contact-points"><span>✦ AI product advertising</span><span>✦ AI UGC-style content</span><span>✦ AI video production</span></div><p class="contact-email">Prefer email? <a href="mailto:contentantra@gmail.com">contentantra@gmail.com</a></p></div>
-      <form class="contact-form" id="leadForm">
+      <form class="contact-form" id="leadForm" action="https://formsubmit.co/ajax/contentantra@gmail.com" method="POST">
         <h3>Start a conversation</h3>
+        <input type="hidden" name="_subject" value="New Contentantra website enquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
         <label>Your name<input name="name" required placeholder="Name"></label>
         <label>Brand / business<input name="brand" placeholder="Your brand"></label>
         <label>Work email<input name="email" type="email" required placeholder="you@company.com"></label>
         <label>What do you need?<select name="service"><option>AI Product Advertisements</option><option>AI UGC-Style Videos</option><option>AI Video Production</option><option>AI Video Editing</option><option>AI Scripts & Storyboards</option><option>AI Visual Creatives</option><option>Other / Not sure yet</option></select></label>
         <label>Project details<textarea name="details" rows="3" placeholder="Tell us a little about your project"></textarea></label>
         <button class="btn primary submit" type="submit">Send enquiry <span>↗</span></button>
-        <small>The form opens your email app with your enquiry prepared. No data is stored on this website.</small>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <small>Your enquiry is sent through our form service. We’ll respond by email.</small>
       </form>
     </div></section>
   </main>
   <footer class="footer"><div class="wrap footer-main"><a class="brand" href="#home"><img class="brand-logo" src="contentantra-mark.png" alt=""><span>Contentantra</span></a><p>AI-powered creative production for brands with something to say.</p><div class="footer-links"><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/company/114494116/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> Contentantra. All rights reserved.</span><span>Create. Captivate. Elevate.</span></div></footer>
 
   <div class="modal" id="videoModal" aria-hidden="true"><button class="modal-close" aria-label="Close video">×</button><div class="modal-content"><iframe id="videoFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Contentantra portfolio video"></iframe></div></div>
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
   <script src="script.js"></script>
 </body>
 </html>
