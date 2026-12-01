@@ -27,3 +27,13 @@ leadForm.addEventListener('submit',async e=>{
     submit.innerHTML=original;
   }
 });
+
+// Preselect the subscription plan when a visitor chooses a pricing card.
+const planSelect=document.getElementById('planSelect');
+document.querySelectorAll('.plan-cta').forEach(link=>link.addEventListener('click',()=>{
+  const selected=link.dataset.plan;
+  if(planSelect && selected){
+    const option=[...planSelect.options].find(item=>item.textContent.trim()===selected);
+    if(option) planSelect.value=option.value;
+  }
+}));

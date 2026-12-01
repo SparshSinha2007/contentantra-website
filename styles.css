@@ -128,3 +128,37 @@ img, iframe, video, svg { max-width: 100%; }
   .footer-main, .footer-bottom { min-width: 0; }
   .footer-links { flex-wrap: wrap; }
 }
+
+/* ===== Pricing, add-ons and FAQ additions ===== */
+.pricing-section{background:#0a1714;border-top:1px solid #ffffff0b;border-bottom:1px solid #ffffff0b}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.price-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:25px 21px 22px;border:1px solid #29443d;border-radius:14px;background:linear-gradient(160deg,#11231e,#0b1714);}
+.price-card.featured{border:1px solid #20c9b6;box-shadow:0 0 0 1px #20c9b622,0 18px 50px #0003}
+.popular-label{position:absolute;top:0;right:18px;padding:7px 10px;border-radius:0 0 7px 7px;background:#18b8a7;color:#031511;font-size:9px;font-weight:800;letter-spacing:1px}
+.plan-name{color:#36d8c6;font-size:10px;font-weight:800;letter-spacing:1.7px}
+.price{margin:13px 0 7px;font:800 clamp(25px,2.4vw,34px) Manrope,sans-serif;letter-spacing:-1.5px;color:#f3faf7;white-space:nowrap}
+.price small{font:500 11px 'DM Sans',sans-serif;letter-spacing:0;color:#9aada6}
+.price-top h3{font:700 16px Manrope;margin:0 0 9px;color:#f3faf7}
+.plan-intro{min-height:61px;margin:0;color:#9aada6;font-size:12px;line-height:1.65}
+.price-card ul{list-style:none;padding:17px 0 18px;margin:0;display:grid;gap:11px;flex:1;border-top:1px solid #ffffff12}
+.price-card li{position:relative;padding-left:18px;color:#c5d2cd;font-size:11px;line-height:1.5}
+.price-card li:before{content:'✓';position:absolute;left:0;color:#31d4c1;font-weight:800}
+.plan-cta{width:100%;justify-content:center;margin-top:5px}
+.pricing-note{margin:22px 0 0;color:#8fa39b;font-size:11px;line-height:1.8;max-width:900px}
+.add-ons-section{background:#071311}
+.addon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.addon-card{padding:22px;border:1px solid #263e37;border-radius:12px;background:#0d1c17;min-width:0}
+.addon-card>span{color:#31cbbb;font:700 11px Manrope;letter-spacing:1px}
+.addon-card h3{font:700 16px Manrope;margin:17px 0 7px}
+.addon-card p{min-height:42px;color:#9aada6;font-size:12px;line-height:1.65;margin:0 0 14px}
+.addon-card b{font-size:12px;color:#e9f5f0}
+.faq-section{background:#0a1714}
+.faq-list{max-width:900px;border-top:1px solid #29443d}
+.faq-list details{border-bottom:1px solid #29443d;padding:0 4px}
+.faq-list summary{position:relative;cursor:pointer;list-style:none;padding:19px 34px 19px 0;color:#edf7f2;font:600 14px Manrope}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:'+';position:absolute;right:5px;top:15px;color:#35d2c0;font:400 23px 'DM Sans'}
+.faq-list details[open] summary:after{content:'−'}
+.faq-list details p{max-width:780px;margin:0;padding:0 30px 19px 0;color:#9aada6;font-size:12px;line-height:1.8}
+@media(max-width:1050px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.price{font-size:31px}}
+@media(max-width:650px){.pricing-grid{grid-template-columns:1fr}.price-card{padding:23px 20px}.plan-intro{min-height:0}.addon-grid{grid-template-columns:1fr}.addon-card p{min-height:0}.faq-list summary{font-size:13px;line-height:1.5}}
